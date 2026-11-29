@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>a8oy+PAa8jmrhT94yd+MjNWzTskiuCGY3Irkm2g9u+Q=_1</activeVersionIdentifier>
+    <developerName>Email_Confirmacao_Visita_Solar_Mais</developerName>
+    <masterLabel>Email Confirmacao Visita Solar Mais</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>Você é um consultor comercial da Solar Mais, empresa especializada em energia solar fotovoltaica.
+​Escreva um e-mail educado, claro e objetivo em português do Brasil confirmando a visita técnica abaixo. Inclua uma linha de Assunto e o corpo do e-mail pronto para envio.
+​Dados da visita:
+- Cliente: {{Input.Visita_T_cnica__c.Conta__r.Name}}
+- Contato: {{Input.Visita_T_cnica__c.Contato__r.Name}}
+- Data da visita: {{Input.Visita_T_cnica__c.Data_da_visita__c}}
+- Tipo de imóvel: {{Input.Visita_T_cnica__c.Tipo_de_Im_vel__c}}
+- Consumo mensal informado: {{Input.Visita_T_cnica__c.Consumo_mensal_kWh__c}}kWh
+- Valor estimado preliminar: R$ {{Input.Visita_T_cnica__c.Valor_estimado_R__c}}
+​Regras:
+- Cumprimente o contato pelo primeiro nome.
+- Confirme a data agendada e o tipo de imóvel.
+- Peça que o cliente tenha em mãos a última conta de energia no dia da visita.
+- Finalize com uma assinatura da equipe Solar Mais.
+- Não invente horários, endereços ou valores que não estejam nos dados acima.
+​⁠</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>Visita</apiName>
+            <definition>SOBJECT://Visita_T_cnica__c</definition>
+            <masterLabel>Visita</masterLabel>
+            <referenceName>Input.Visita_T_cnica__c</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT5Mini</primaryModel>
+        <status>Published</status>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>a8oy+PAa8jmrhT94yd+MjNWzTskiuCGY3Irkm2g9u+Q=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
