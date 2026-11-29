@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>consumo_maior_que_zero</fullName>
+    <active>true</active>
+    <errorConditionFormula>Consumo_mensal_kWh__c &lt;= 0</errorConditionFormula>
+    <errorDisplayField>Consumo_mensal_kWh__c</errorDisplayField>
+    <errorMessage>O consumo mensal (kWh) deve ser maior que zero.</errorMessage>
+</ValidationRule>

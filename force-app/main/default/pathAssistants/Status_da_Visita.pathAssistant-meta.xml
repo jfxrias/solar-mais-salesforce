@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Visita_T_cnica__c</entityName>
+    <fieldName>Status__c</fieldName>
+    <masterLabel>Status da Visita</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Data_da_visita__c</fieldNames>
+        <fieldNames>Conta__c</fieldNames>
+        <fieldNames>Contato__c</fieldNames>
+        <fieldNames>Tipo_de_Im_vel__c</fieldNames>
+        <info>&lt;p&gt;Confirme a visita com o cliente utilizando a tarefa gerada automaticamente. A data agendada não pode estar no passado.&lt;/p&gt;</info>
+        <picklistValueName>Agendada</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Conta__c</fieldNames>
+        <fieldNames>Contato__c</fieldNames>
+        <fieldNames>Data_da_visita__c</fieldNames>
+        <info>&lt;p&gt;Registre o motivo do cancelamento nas atividades da visita e verifique a possibilidade de um novo contato futuro.&lt;/p&gt;</info>
+        <picklistValueName>Cancelada</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Aprovada_pelo_Cliente__c</fieldNames>
+        <fieldNames>Consumo_mensal_kWh__c</fieldNames>
+        <fieldNames>Valor_estimado_R__c</fieldNames>
+        <fieldNames>Data_da_visita__c</fieldNames>
+        <info>&lt;p&gt;Revise o consumo levantado em campo. Se o cliente tiver interesse em avançar, marque &amp;quot;Aprovada pelo cliente&amp;quot; para gerar a Oportunidade automaticamente.&lt;/p&gt;</info>
+        <picklistValueName>Concluída</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Conta__c</fieldNames>
+        <fieldNames>Contato__c</fieldNames>
+        <fieldNames>Tipo_de_Im_vel__c</fieldNames>
+        <fieldNames>Consumo_mensal_kWh__c</fieldNames>
+        <info>&lt;p&gt;Confirme os dados da Conta, do Contato e o consumo mensal (kWh) informado pelo cliente antes de definir uma data para a visita.&lt;/p&gt;</info>
+        <picklistValueName>Solicitada</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>
