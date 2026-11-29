@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="Visitas Técnicas — Solar Mais" icon-name="standard:work_order">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-2">
+                    <div class="slds-box slds-box_x-small slds-theme_shade">
+                        <p class="slds-text-title_caps slds-text-color_weak">Total de Visitas</p>
+                        <p class="slds-text-heading_medium slds-m-top_xx-small">{totalVisitas}</p>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <div class="slds-box slds-box_x-small slds-theme_shade">
+                        <p class="slds-text-title_caps slds-text-color_weak">Valor Total Estimado</p>
+                        <p class="slds-text-heading_medium slds-m-top_xx-small">
+                            <lightning-formatted-number
+                                value={totalEstimado}
+                                format-style="currency"
+                                currency-code="BRL">
+                            </lightning-formatted-number>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <template lwc:if={temVisitas}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={visitas}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+
+            <template lwc:elseif={erro}>
+                <div class="slds-text-color_error slds-p-vertical_small">{erro}</div>
+            </template>
+
+            <template lwc:else>
+                <p class="slds-text-color_weak slds-p-vertical_small">
+                    Nenhuma visita técnica registrada para esta conta.
+                </p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
