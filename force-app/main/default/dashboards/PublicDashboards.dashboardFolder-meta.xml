@@ -2,7 +2,7 @@
 <DashboardFolder xmlns="http://soap.sforce.com/2006/04/metadata">
     <folderShares>
         <accessLevel>Manage</accessLevel>
-        <sharedTo>jfxrias@wise-moose-7i2k3q.com</sharedTo>
+        <sharedTo>jfxrias.2bb14b0101f9@agentforce.com</sharedTo>
         <sharedToType>User</sharedToType>
     </folderShares>
     <name>Public Dashboards</name>
