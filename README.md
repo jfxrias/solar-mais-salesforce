@@ -160,7 +160,7 @@ sf org login web
 Confira as configurações do projeto:
 
 ```bash
-sf project org display
+sf org display
 ```
 
 Implante o metadata:
