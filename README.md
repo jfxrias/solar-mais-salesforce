@@ -1,58 +1,234 @@
-# Salesforce DX Project
+# Solar Mais — Salesforce CRM
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+Implementação Salesforce do projeto integrador **Solar Mais**, desenvolvida para registrar visitas técnicas, estimar oportunidades comerciais e dar visibilidade aos gestores sobre o funil de vendas.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+O projeto foi construído como um Salesforce DX project na API 68.0 e está organizado no pacote padrão `force-app/main/default`.
 
-## Prerequisites
+## Contexto do projeto
 
-Before you start, make sure you have:
+A Solar Mais atende pedidos de visita técnica recebidos pelo WhatsApp. Antes da implementação, os registros eram feitos manualmente e não havia controle confiável de status, valor estimado ou andamento comercial.
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+Esta solução disponibiliza um aplicativo Lightning para:
 
-## Project Structure
+- cadastrar visitas técnicas vinculadas a Contas e Contatos;
+- calcular automaticamente o valor estimado;
+- validar dados e agendamentos;
+- criar automaticamente tarefas e oportunidades;
+- acompanhar visitas em relatórios e painel;
+- reduzir duplicidade de agendamentos;
+- oferecer uma consulta de visitas diretamente na página da Conta.
 
-Your DX project follows this structure:
+## Funcionalidades implementadas
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+### 1. Modelagem de dados
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+Foi criado o objeto personalizado `Visita_T_cnica__c` com os seguintes campos:
 
-## Get Started
+| Campo                 | Tipo              | Uso                                          |
+| --------------------- | ----------------- | -------------------------------------------- |
+| Conta                 | Pesquisa          | Conta que solicitou a visita                 |
+| Contato               | Pesquisa          | Contato relacionado à visita                 |
+| Data da visita        | Data              | Data do agendamento ou realização            |
+| Status                | Lista de opções   | Solicitada, Agendada, Concluída ou Cancelada |
+| Tipo de imóvel        | Lista de opções   | Residencial ou Comercial                     |
+| Consumo mensal (kWh)  | Número            | Consumo informado pelo cliente               |
+| Aprovada pelo cliente | Caixa de seleção  | Indica interesse aprovado                    |
+| Valor estimado (R$)   | Fórmula monetária | `Consumo mensal (kWh) × R$ 25`               |
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+Regras de validação:
 
-## Common Salesforce CLI Commands
+- o consumo mensal deve ser maior que zero;
+- uma visita com status `Agendada` não pode usar uma data anterior a hoje.
 
-Here are common CLI commands that you'll use the most:
+Exemplo: 400 kWh gera um valor estimado de R$ 10.000.
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+### 2. Segurança
 
-## Use Agentforce Vibes to Build Lightning Apps
+O conjunto de permissões `Tecnico_Solar_Mais` concede ao técnico acesso ao aplicativo, às abas e ao objeto de visitas.
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+O campo `Valor_estimado_R__c` não possui permissão de leitura ou edição para o conjunto de permissões do Técnico, mantendo a informação protegida em nível de campo. O administrador continua com acesso ao campo e aos demais registros.
 
-## Additional Resources
+### 3. Automação com Flow
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+O Flow acionado por registro `Automacao_Visita_Tecnica` executa-se após a criação ou atualização de uma visita.
 
+- quando o status é `Agendada`, cria uma tarefa relacionada à visita;
+- quando o status é `Concluída` e `Aprovada pelo cliente` está marcado, cria uma oportunidade vinculada à Conta;
+- o valor da oportunidade recebe o `Valor_estimado_R__c`;
+- a oportunidade usa `Prospecting` como estágio inicial.
+
+O Flow após salvar foi configurado para reconhecer alterações relevantes de status e aprovação.
+
+### 4. Interface Lightning
+
+O aplicativo **Solar Mais** inclui Contas, Contatos, Visitas Técnicas, Oportunidades, Tarefas, Relatórios e Painéis.
+
+A interface também inclui:
+
+- página Lightning de registro da Visita Técnica;
+- Path de status `Status da Visita`;
+- lista `Visitas da Semana`, com registros de hoje até os próximos sete dias;
+- ação rápida `Gerar E-mail IA`;
+- componente LWC `visitasTecnicasConta` na página da Conta;
+- contagem de visitas e soma do valor estimado no componente LWC.
+
+### 5. Relatórios e painel
+
+Os relatórios instalados são:
+
+- `Visitas Técnicas por Status`;
+- `Visitas por Tipo de Imóvel`.
+
+O painel **Painel Solar Mais** apresenta:
+
+- visitas técnicas por status;
+- valor estimado por tipo de imóvel;
+- valor estimado total;
+- consumo total em kWh;
+- total de visitas.
+
+### Bônus implementados
+
+#### Apex
+
+O trigger `VisitaTecnicaTrigger` impede que existam duas visitas `Agendada` para a mesma Conta na mesma data.
+
+A validação cobre:
+
+- registros já existentes;
+- atualizações que geram conflito;
+- duplicidades dentro do mesmo lote;
+- registros com outro status, que não são bloqueados.
+
+Há testes Apex para os cenários de duplicidade e atualização.
+
+#### LWC
+
+O componente `visitasTecnicasConta` consulta as visitas da Conta por meio de `VisitasContaController`, respeitando `WITH USER_MODE`, e mostra:
+
+- data da visita;
+- tipo de imóvel;
+- consumo;
+- status;
+- valor estimado;
+- totais da Conta.
+
+#### Agentforce
+
+Foi criado o template de prompt `Email_Confirmacao_Visita_Solar_Mais`, usado por um Flow de tela para gerar uma confirmação de visita personalizada com os dados da visita.
+
+## Estrutura do projeto
+
+```text
+force-app/main/default/
+├── applications/       Aplicativo Solar Mais
+├── aura/               Recursos Aura
+├── classes/            Classes Apex e testes
+├── dashboards/         Painel Solar Mais
+├── flexipages/         Páginas Lightning
+├── flows/              Automações e geração de e-mail por IA
+├── genAiPromptTemplates/ Prompt Agentforce
+├── layouts/            Layout da Visita Técnica
+├── lwc/                Componente de visitas da Conta
+├── objects/            Objeto, campos, regras e listas
+├── pathAssistants/     Path de status
+├── permissionsets/     Permissões do técnico
+├── quickActions/       Ação rápida de e-mail
+├── reports/            Relatórios de visitas
+├── tabs/               Aba do objeto personalizado
+└── triggers/           Regra Apex de agendamento
+```
+
+O script `scripts/apex/popularDados.apex` cria dados de demonstração para os relatórios e painel.
+
+## Pré-requisitos
+
+- Salesforce CLI;
+- VS Code com Salesforce Extension Pack;
+- uma org Salesforce autorizada;
+- permissão para implantar metadata;
+- Dev Hub habilitado apenas para uso de scratch org.
+
+## Configuração e implantação
+
+Autentique uma org:
+
+```bash
+sf org login web
+```
+
+Confira as configurações do projeto:
+
+```bash
+sf project org display
+```
+
+Implante o metadata:
+
+```bash
+sf project deploy start
+```
+
+Para criar uma scratch org:
+
+```bash
+sf org create scratch --definition-file config/project-scratch-def.json --set-default --alias solar-mais
+```
+
+Depois, implante o projeto:
+
+```bash
+sf project deploy start --target-org solar-mais
+```
+
+Para executar o script de dados de demonstração, abra o script no Salesforce Developer Console ou execute via Salesforce CLI:
+
+```bash
+sf apex run --file scripts/apex/popularDados.apex --target-org solar-mais
+```
+
+## Testes
+
+Execute os testes Apex:
+
+```bash
+sf apex run test --test-level RunLocalTests --wait 10
+```
+
+Execute o lint dos componentes:
+
+```bash
+npm run lint
+```
+
+Execute os testes unitários do LWC:
+
+```bash
+npm test
+```
+
+Valide a formatação:
+
+```bash
+npm run prettier:verify
+```
+
+Os testes Apex cobrem o controle de duplicidade de agendamento e o controlador usado pelo componente LWC.
+
+## Uso
+
+1. Abra o aplicativo `Solar Mais`.
+2. Crie ou selecione uma Conta.
+3. Crie uma Visita Técnica vinculada à Conta e, opcionalmente, a um Contato.
+4. Informe a data, o consumo mensal, o tipo de imóvel e o status.
+5. Ao agendar a visita, confirme o registro e verifique a tarefa criada pelo Flow.
+6. Ao concluir uma visita aprovada pelo cliente, verifique a oportunidade criada.
+7. Consulte a lista `Visitas da Semana`, o Painel Solar Mais e o componente na página da Conta.
+
+## Recursos do repositório
+
+- `sfdx-project.json`: definição do pacote e API do projeto;
+- `config/project-scratch-def.json`: definição da scratch org;
+- `scripts/apex/popularDados.apex`: massa de dados para demonstração;
+- `scripts/soql/account.soql`: exemplo de consulta SOQL;
+- `Relatório.pdf`: relatório/documentação entregue no projeto.
